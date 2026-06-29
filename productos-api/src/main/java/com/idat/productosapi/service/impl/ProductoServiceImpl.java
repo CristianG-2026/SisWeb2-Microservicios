@@ -7,6 +7,8 @@ import com.idat.productosapi.repository.ProductoRepository;
 import com.idat.productosapi.service.ProductoService;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.util.List;
 
@@ -17,6 +19,9 @@ public class ProductoServiceImpl implements ProductoService {
 
     private final ProductoRepository productoRepository;
     private final RestTemplate restTemplate;
+
+    @Value("${categoria.api.url}")
+    private String categoriaApiUrl;
 
     public ProductoServiceImpl(ProductoRepository productoRepository,
                                RestTemplate restTemplate) {
@@ -79,7 +84,7 @@ public class ProductoServiceImpl implements ProductoService {
         }
 
         CategoriaDTO categoria = restTemplate.getForObject(
-                "http://localhost:8081/categorias/" + producto.getCategoriaId(),
+                categoriaApiUrl + "/categorias/" + producto.getCategoriaId(),
                 CategoriaDTO.class
         );
 
